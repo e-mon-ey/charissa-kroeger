@@ -55,7 +55,7 @@ a {
   display: flex;
   position: static;
   inset: 0%;
-  overflow: scroll;
+  overflow: hidden auto;
 }
 
 .sidebar-frame {
@@ -74,7 +74,7 @@ a {
   display: flex;
   position: sticky;
   top: 0;
-  overflow: scroll;
+  overflow: hidden auto;
 }
 
 .sidebar-frame:hover {
@@ -280,7 +280,7 @@ a {
   display: block;
   position: static;
   top: 0;
-  overflow: scroll;
+  overflow: hidden auto;
 }
 
 .project-group {
@@ -312,7 +312,7 @@ a {
   padding: 0 44px;
   display: flex;
   position: absolute;
-  overflow: scroll;
+  overflow: hidden auto;
 }
 
 .h1 {
@@ -666,7 +666,7 @@ a {
   position: relative;
   top: 0;
   left: 0;
-  overflow: scroll;
+  overflow: hidden auto;
 }
 
 .role {
@@ -754,7 +754,7 @@ a {
   display: block;
   position: absolute;
   top: 0;
-  overflow: scroll;
+  overflow: hidden auto;
 }
 
 .work-view.grid.hide {
@@ -768,7 +768,7 @@ a {
   display: block;
   position: absolute;
   inset: 0%;
-  overflow: scroll;
+  overflow: hidden auto;
 }
 
 .work-view.single.hide {
@@ -786,7 +786,7 @@ a {
   padding: 34px 18px 6.7rem;
   position: absolute;
   inset: 0% 0% auto;
-  overflow: scroll;
+  overflow: hidden auto;
 }
 
 .work-view.list.hide {
@@ -797,7 +797,7 @@ a {
   height: auto;
   position: static;
   top: 0;
-  overflow: scroll;
+  overflow: hidden auto;
 }
 
 .project.margot {
@@ -861,7 +861,7 @@ a {
   height: 100vh;
   position: relative;
   inset: 0% auto auto 0;
-  overflow: scroll;
+  overflow: hidden auto;
 }
 
 .content-wrap.project {
@@ -870,7 +870,7 @@ a {
   display: block;
   position: absolute;
   inset: 0% 0% 0% auto;
-  overflow: scroll;
+  overflow: hidden auto;
 }
 
 .content-wrap.about {
@@ -880,7 +880,7 @@ a {
   display: block;
   position: absolute;
   inset: 0% auto 0% 0%;
-  overflow: scroll;
+  overflow: hidden auto;
 }
 
 .content-wrap.contact {
@@ -1092,29 +1092,13 @@ a {
   display: none;
 }
 
+/* Cards are positioned by layoutGrid() in js/work.js. Change --columns to change the column count. */
 .work-grid {
-  grid-column-gap: 16px;
-  grid-row-gap: 16px;
-  direction: ltr;
-  column-count: 3;
-  column-rule-style: none;
-  flex-flow: column wrap;
-  flex: 0 auto;
-  grid-template: "Area"
-                 "."
-                 "."
-                 "."
-                 / 1fr 1fr 1fr;
-  grid-auto-columns: 1fr;
-  grid-auto-flow: column;
-  align-self: auto;
-  align-items: flex-start;
+  --columns: 3;
+  column-gap: 16px;
   width: 100%;
-  height: auto;
-  margin-top: 0;
-  padding-bottom: 45px;
-  display: inline-block;
-  overflow: visible;
+  margin-bottom: 45px;
+  position: relative;
 }
 
 .work-grid-item {
@@ -1124,10 +1108,11 @@ a {
   flex-direction: column;
   justify-content: space-around;
   align-items: stretch;
-  margin-bottom: 16px;
+  width: calc((100% + 16px) / var(--columns) - 16px);
   padding: 14px;
-  transition: all .2s;
+  transition: box-shadow .2s;
   display: flex;
+  position: absolute;
   overflow: hidden;
 }
 
@@ -1135,39 +1120,11 @@ a {
   box-shadow: 0 2px 5px #0003;
 }
 
-.work-grid-item.direction.mix {
-  object-fit: fill;
-  flex: 0 auto;
-  justify-content: space-around;
-  width: 100%;
-  min-width: 200px;
-  max-width: 400px;
-  height: auto;
-  margin: 0 0 16px;
-  display: block;
-  overflow: hidden;
-}
-
-.work-grid-item.direction.mix:hover {
-  transform: none;
-  box-shadow: 4px 2px 5px #0003;
-}
-
-.work-grid-item.direction.mix.hide {
-  margin-bottom: 0;
-  display: none;
-  overflow: visible;
-}
-
-.work-grid-item.hide {
-  display: none;
-}
-
 .work-thumb {
-  aspect-ratio: auto;
   object-fit: fill;
   width: 100%;
   min-width: 100%;
+  height: auto;
 }
 
 .tablet-sidebar {
@@ -1442,7 +1399,7 @@ a {
   justify-content: flex-end;
   height: 50px;
   display: flex;
-  overflow: scroll;
+  overflow: hidden auto;
 }
 
 .gallery-thumb {
@@ -2039,7 +1996,7 @@ a {
     display: flex;
     position: absolute;
     inset: 0%;
-    overflow: scroll;
+    overflow: hidden auto;
   }
 
   .div-block-10 {
@@ -2089,7 +2046,7 @@ a {
   }
 
   .work-grid {
-    column-count: 4;
+    --columns: 4;
   }
 
   .email {
@@ -2178,10 +2135,6 @@ a {
     max-width: 500px;
   }
 
-  .work-view.single {
-    display: none;
-  }
-
   .work-view.list {
     top: 114px;
   }
@@ -2222,7 +2175,7 @@ a {
   }
 
   .work-grid {
-    column-count: 4;
+    --columns: 4;
   }
 
   .h3 {
@@ -2391,7 +2344,7 @@ a {
     padding-right: 29px;
     display: block;
     position: absolute;
-    overflow: scroll;
+    overflow: hidden auto;
   }
 
   .h2 {
@@ -2426,7 +2379,7 @@ a {
     z-index: 3;
     position: static;
     inset: 0%;
-    overflow: scroll;
+    overflow: hidden auto;
   }
 
   .container {
@@ -2448,14 +2401,14 @@ a {
     display: block;
     position: absolute;
     inset: 0%;
-    overflow: scroll;
+    overflow: hidden auto;
   }
 
   .work-view.list {
     width: 100%;
     height: 100%;
     position: absolute;
-    overflow: scroll;
+    overflow: hidden auto;
   }
 
   .mobile-nav {
@@ -2546,8 +2499,7 @@ a {
   }
 
   .work-grid {
-    column-count: 2;
-    grid-template-columns: 1fr 1fr;
+    --columns: 2;
     margin-top: 10px;
   }
 
@@ -2667,7 +2619,7 @@ a {
 
 @media screen and (max-width: 767px) {
   .page-wrap {
-    overflow: scroll;
+    overflow: hidden auto;
   }
 
   .nav-bar-group {
@@ -2727,7 +2679,7 @@ a {
   .work-view.single {
     height: 100vh;
     display: block;
-    overflow: scroll;
+    overflow: hidden auto;
   }
 
   .work-view.list {
@@ -2768,8 +2720,7 @@ a {
   }
 
   .work-grid {
-    column-count: 1;
-    grid-template-columns: 1fr;
+    --columns: 1;
   }
 
   .work-grid-item:hover {
@@ -2838,7 +2789,7 @@ a {
     height: 100vh;
     min-height: 100vh;
     display: none;
-    overflow: scroll;
+    overflow: hidden auto;
   }
 
   .filters-mobile {
@@ -2988,7 +2939,7 @@ a {
   .work-view.grid {
     display: block;
     position: absolute;
-    overflow: scroll;
+    overflow: hidden auto;
   }
 
   .work-view.single {
@@ -3008,7 +2959,7 @@ a {
     padding-top: 0;
     position: relative;
     top: 0;
-    overflow: scroll;
+    overflow: hidden auto;
   }
 
   .link {
@@ -3114,10 +3065,7 @@ a {
   }
 
   .work-grid {
-    grid-template-columns: 1fr;
     margin-top: 0;
-    padding-top: 0;
-    overflow: scroll;
   }
 
   .work-grid-item:hover {
@@ -3125,12 +3073,7 @@ a {
     box-shadow: 0 2px 5px #0003;
   }
 
-  .work-grid-item.direction.mix {
-    margin-left: 0;
-    margin-right: 0;
-  }
-
-  .tablet-sidebar {
+    .tablet-sidebar {
     display: none;
   }
 
@@ -3299,19 +3242,429 @@ a {
   }
 }
 
-#w-node-d971693f-87ed-4411-4515-41bd1e42ee2f-35af2c0c {
-  grid-area: span 1 / span 1 / span 1 / span 1;
-}
-
 #w-node-_6b01d4e6-9839-8173-40e0-a450719222b7-60494492, #w-node-_0abe222b-a6cd-2c54-85da-9ad347cfa4d2-60494492 {
   align-self: start;
 }
 
+/* ---------- Added in the rebuild ---------- */
 
-@font-face {
-  font-family: 'Alfredo';
-  src: url('../fonts/ALFREDO.TTF') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+.work-grid-item[hidden], .list-item-wrapper[hidden] {
+  display: none;
+}
+
+/* One scrollbar per page: the grid, the list or the project scrolls, and nothing around it does */
+.tab-menu {
+  width: calc(100% - var(--scrollbar, 0px)); /* set in work.js, so the bar doesn't cover the scrollbar */
+}
+
+.work-view.grid.behind {
+  visibility: hidden;
+}
+
+.content-wrap.contact {
+  overflow: hidden;
+}
+
+@media screen and (min-width: 1920px) {
+  .work-view.list {
+    height: calc(100vh - 114px);
+  }
+}
+
+/* Phones scroll the page itself */
+@media screen and (max-width: 479px) {
+  .page-wrap {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .work-view.grid, .work-view.list {
+    height: auto;
+    min-height: 100vh;
+    position: relative;
+    overflow: visible;
+  }
+
+  .work-view.grid.behind {
+    display: none;
+  }
+
+  .work-view.single {
+    width: 100%;
+  }
+}
+
+/* "Display mode" and "Filter" menus: small overlays that open beside their button */
+.menu {
+  position: relative;
+}
+
+.menu .tab-link, .menu .tab-link.w--current {
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+.menu-panel {
+  /* What is cut off while closed: top right bottom left */
+  --closed: inset(0 0 100% 0);
+  --shift: 0 -10px;
+  visibility: hidden;
+  opacity: 0;
+  clip-path: var(--closed);
+  translate: var(--shift);
+  background-color: #fff;
+  border: 1px solid #000;
+  text-decoration: underline;
+  gap: 8px;
+  width: max-content;
+  padding: 12px;
+  transition: clip-path .4s cubic-bezier(.22, 1, .36, 1), translate .4s cubic-bezier(.22, 1, .36, 1), opacity .25s ease-out, background-color .25s, border-color .25s, visibility 0s .4s;
+  display: flex;
+  position: absolute;
+  top: 100%;
+  left: -6px;
+}
+
+.menu.open .menu-panel {
+  visibility: visible;
+  opacity: 1;
+  clip-path: inset(-60px);
+  translate: 0 0;
+  transition-delay: 0s;
+}
+
+/* The filters unroll to the left of their button */
+.menu.filters .menu-panel {
+  --closed: inset(0 0 0 100%);
+  --shift: 16px 0;
+  background-color: transparent;
+  border: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  inset: 0 100% 0 auto;
+}
+
+/* The chosen filter: highlighted, with an X in place of its shape on hover */
+.filter-tag-button {
+  cursor: pointer;
+  position: relative;
+}
+
+.filter-tag-button.active {
+  background-color: var(--peach);
+}
+
+.filter-tag-button.active:after {
+  content: "";
+  opacity: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' stroke='%23000' stroke-width='2'%3E%3Cpath d='M2 2l10 10M12 2L2 12'/%3E%3C/svg%3E") center / contain no-repeat;
+  width: 13px;
+  height: 13px;
+  margin: auto 0;
+  transition: opacity .15s;
+  position: absolute;
+  inset: 0 12px 0 auto;
+}
+
+.filter-tag-button img {
+  transition: opacity .15s;
+}
+
+.filter-tag-button.active:hover:after, .filter-tag-button.active:focus-within:has(:focus-visible):after {
+  opacity: 1;
+}
+
+.filter-tag-button.active:hover img, .filter-tag-button.active:focus-within:has(:focus-visible) img {
+  opacity: 0;
+}
+
+/* Touch screens can't hover, so the X always shows */
+@media (hover: none) {
+  .filter-tag-button.active:after {
+    opacity: 1;
+  }
+
+  .filter-tag-button.active img {
+    opacity: 0;
+  }
+}
+
+/* While the filter menu is closed, only the chosen filter stays, parked beside the button (--dock is set in work.js) */
+.menu.filters .filter-tag-button {
+  transition: opacity .25s, visibility 0s, background-color .2s, translate .4s cubic-bezier(.22, 1, .36, 1);
+}
+
+.menu.filters:not(.open) .filter-tag-button:not(.active) {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .25s, visibility 0s .25s, background-color 0s .25s, translate 0s .25s;
+}
+
+.menu.filters:not(.open) .filter-tag-button.active {
+  z-index: 1;
+  pointer-events: auto;
+  translate: var(--dock);
+}
+
+.menu.filters:not(.open) .menu-panel.has-filter {
+  visibility: visible;
+  opacity: 1;
+  clip-path: inset(-60px);
+  pointer-events: none;
+  background-color: transparent;
+  border-color: transparent;
+  translate: 0 0;
+}
+
+/* These widths have the filters in the sidebar instead */
+@media screen and (min-width: 480px) and (max-width: 991px) {
+  .menu.filters {
+    display: none;
+  }
+}
+
+.display-link {
+  height: 60px;
+}
+
+/* Selected outlines that don't change the button's size */
+.menu .display-link:active, .menu .display-link:focus {
+  border: 0;
+  outline: 2px solid #000;
+  outline-offset: -2px;
+}
+
+.menu .filter-tag-button:active {
+  border: 0;
+  outline: 1px solid #000;
+  outline-offset: -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel, .menu.filters .filter-tag-button {
+    transition: none !important;
+  }
+}
+
+/* List rows: icons sit side by side from a shared left edge; a second icon pushes the title to the right */
+.list-item-wrapper {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.list-item-wrapper .key-icon-wrapper {
+  flex: none;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  min-width: 18px;
+  padding: 3px 0;
+  display: flex;
+}
+
+.list-item-wrapper .key-icon-wrapper > * {
+  width: auto;
+  height: auto;
+  padding: 0;
+  display: flex;
+}
+
+.list-item-wrapper .circle img {
+  width: 11px;
+}
+
+/* Project page: images tiled in rows on wide screens (rows are worked out in js/project.js) */
+.tile-row, .tile-column {
+  display: contents;
+}
+
+@media screen and (min-width: 992px) {
+  .project-content-wrapper:has(.gallery.tiled) {
+    max-width: none;
+  }
+
+  .gallery.tiled {
+    --gap: 1rem;
+    gap: var(--gap);
+  }
+
+  .tile-row {
+    align-items: flex-start;
+    gap: var(--gap);
+    display: flex;
+  }
+
+  .tile-column {
+    flex: none;
+    flex-direction: column;
+    gap: var(--gap);
+    width: calc(var(--share) * 100% + var(--nudge) * var(--gap));
+    display: flex;
+  }
+
+  .tile-column .project-video {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.ig-link.navbar {
+  display: none;
+}
+
+.work-image {
+  height: auto;
+}
+
+.vimeo-embed {
+  aspect-ratio: 16 / 9;
+}
+
+.vimeo-embed iframe, .youtube-embed iframe {
+  border: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.project-video {
+  max-width: 100%;
+}
+
+#project-title {
+  margin: 0;
+}
+
+/* Sticks right under the 38px Back / CK bar, with a 1px overlap so nothing shows between them */
+.project-page .project-name {
+  top: 37px;
+}
+
+/* Line breaks typed in Contentful show up as line breaks */
+#project-description {
+  white-space: pre-line;
+}
+
+.load-message {
+  color: #000;
+  font-size: 1rem;
+}
+
+/* Contact page: the email address fades in */
+.email-wrapper-inside {
+  animation: fade-in 3s cubic-bezier(.076, .1, 0, .51) .5s both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@media screen and (max-width: 479px) {
+  .menu.display .menu-panel {
+    left: 18px;
+  }
+
+  .menu.filters .tab-link.w--current {
+    width: 90px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* No room beside the button on a phone, so the filters drop down below it */
+  .menu.filters .menu-panel {
+    --closed: inset(0 0 100% 0);
+    --shift: 0 -10px;
+    background-color: #fff;
+    border: 1px solid #000;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 5px;
+    max-width: 282px;
+    padding: 12px;
+    inset: 100% 18px auto auto;
+  }
+
+  /* Parked on a phone there is only room for the shape and the X */
+  .menu.filters .filter-tag-button.active {
+    clip-path: inset(0);
+    transition: opacity .25s, background-color .2s, translate .4s cubic-bezier(.22, 1, .36, 1), clip-path .4s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .menu.filters:not(.open) .filter-tag-button.active {
+    clip-path: inset(0 0 0 calc(100% - 60px));
+  }
+
+  .menu.filters:not(.open) .active .button-text {
+    opacity: 0;
+  }
+
+  .menu.filters:not(.open) .filter-tag-button.active img {
+    opacity: 1;
+  }
+
+  .menu.filters:not(.open) .filter-tag-button.active:after {
+    opacity: 1;
+    right: 36px;
+  }
+
+  /* As tall as its content, so the Back / CK bar stays put all the way down */
+  .project-page .project-content {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .project-page .role-year-wrapper {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* On phones the Instagram icon sits in the navbar instead of floating over the page */
+  .ig-link.mobile-down {
+    display: none;
+  }
+
+  .ig-link.navbar {
+    padding: 8px;
+    display: flex;
+  }
+}
+
+/* ---------- Project page: opening animation (timing is in js/project.js) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal, .reveal-text {
+    opacity: 0;
+  }
+
+  .reveal.shown {
+    opacity: 1;
+    animation: sweep .3s cubic-bezier(.4, 0, .2, 1) backwards;
+  }
+
+  .reveal-text.shown {
+    opacity: 1;
+    animation: rise .3s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+}
+
+/* A soft diagonal edge moves from the top left corner to the bottom right */
+@keyframes sweep {
+  from {
+    -webkit-mask: linear-gradient(135deg, #000 34%, transparent 66%) 100% 100% / 300% 300% no-repeat;
+    mask: linear-gradient(135deg, #000 34%, transparent 66%) 100% 100% / 300% 300% no-repeat;
+  }
+
+  to {
+    -webkit-mask: linear-gradient(135deg, #000 34%, transparent 66%) 0 0 / 300% 300% no-repeat;
+    mask: linear-gradient(135deg, #000 34%, transparent 66%) 0 0 / 300% 300% no-repeat;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
