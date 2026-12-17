@@ -28,8 +28,6 @@
       widths: [400, 600, 800, 1200],
       sizes: '(max-width: 479px) 85vw, (max-width: 767px) 52vw, (max-width: 991px) 28vw, (max-width: 1439px) 22vw, 17vw',
     });
-    // Contentful normally supplies the image size; if it doesn't, lay out again once the image has loaded.
-    if (!cover.hasAttribute('height')) cover.addEventListener('load', layoutGrid);
 
     const icons = project.roles.map((role) => roleIcon(role, { className: ROLES[role].shape }));
     return el('a', { className: 'work-grid-item', href: CK.projectUrl(project) },
@@ -53,8 +51,15 @@
   function layoutGrid() {
     if (!grid.offsetWidth) return; // hidden, so nothing can be measured
     const style = getComputedStyle(grid);
-    const columns = Number(style.getPropertyValue('--columns'));
-    const gap = parseFloat(style.columnGap);
+    const columns = Math.round(Number(style.getPropertyValue('--columns')));
+    const gap = parseFloat(style.columnGap) || 0;
+    // Without a column count (e.g. an outdated stylesheet) leave the cards in plain rows.
+    if (!(columns >= 1)) {
+      grid.classList.remove('masonry');
+      grid.style.height = '';
+      return;
+    }
+    grid.classList.add('masonry');
     const cards = [...grid.children].filter((card) => !card.hidden);
     const cardHeights = cards.map((card) => card.offsetHeight);
     const columnHeights = Array(columns).fill(0);
@@ -208,12 +213,16 @@
     applyFilter();
     applyView();
 
+    // Lay out again whenever anything changes size: the window, or a card whose image or font arrived late.
+    let frame;
     const observer = new ResizeObserver(() => {
-      layoutGrid();
-      fitMenuBar();
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        layoutGrid();
+        fitMenuBar();
+      });
     });
-    observer.observe(gridView);
-    observer.observe(listView);
+    [gridView, listView, ...grid.children].forEach((element) => observer.observe(element));
     [window, gridView, listView].forEach((target) => target.addEventListener('scroll', rememberScroll, { passive: true }));
   }
 

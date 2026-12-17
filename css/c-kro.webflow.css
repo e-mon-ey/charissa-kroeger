@@ -1112,8 +1112,19 @@ a {
   padding: 14px;
   transition: box-shadow .2s;
   display: flex;
-  position: absolute;
   overflow: hidden;
+}
+
+/* Until work.js has placed the cards (or if it can't), they simply flow in rows, so they can never pile up */
+.work-grid:not(.masonry) {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+  display: flex;
+}
+
+.work-grid.masonry .work-grid-item {
+  position: absolute;
 }
 
 .work-grid-item:hover {

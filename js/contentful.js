@@ -77,7 +77,7 @@ const CK = (() => {
       return img;
     }
     const resized = (w) => `${url}?w=${w}&fm=webp&q=80`;
-    const max = Math.min(width || Infinity, widths.at(-1));
+    const max = Math.min(width || Infinity, widths[widths.length - 1]);
     const usable = [...widths.filter((w) => w < max), max];
     img.srcset = usable.map((w) => `${resized(w)} ${w}w`).join(', ');
     img.src = resized(max);
